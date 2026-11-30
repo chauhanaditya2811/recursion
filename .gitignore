@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+/recursion 27.pdf
+/Recursion ’27 × Lunova – Organising & Core Committee.pdf

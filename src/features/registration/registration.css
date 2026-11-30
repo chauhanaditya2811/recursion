@@ -1,0 +1,126 @@
+.reg-page {
+  --reg-text: var(--text, #f2f1f4);
+  --reg-muted: var(--muted, #aaaab2);
+  --reg-accent: var(--accent, #bea7ff);
+  --reg-border: var(--line, #303039);
+  width: min(1160px, 100% - clamp(32px, 8vw, 112px));
+  margin-inline: auto;
+  padding-block: clamp(48px, 7vw, 96px) clamp(64px, 10vw, 140px);
+  color: var(--reg-text);
+}
+.reg-page *, .reg-page *::before, .reg-page *::after { box-sizing: border-box; }
+.reg-intro { max-width: 730px; margin-bottom: 38px; }
+.reg-eyebrow, .reg-ticket-stub, .reg-summary dt, .reg-steps li span {
+  font-family: 'Space Mono', ui-monospace, Consolas, monospace;
+}
+.reg-eyebrow, .reg-ticket-stub { font-size: .7rem; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+.reg-page .reg-eyebrow { color: var(--reg-accent); margin: 0 0 14px; }
+.reg-intro h1, .reg-complete h1 {
+  font-size: clamp(2.8rem, 6vw, 5.6rem); line-height: .98; letter-spacing: -.068em;
+  margin: 0 0 20px; font-weight: 600;
+}
+.reg-intro h1 span { color: var(--reg-accent); }
+.reg-intro > p:last-child, .reg-complete > p:not(.reg-eyebrow) {
+  color: var(--reg-muted); font-size: 1rem; line-height: 1.65; max-width: 62ch;
+}
+.reg-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(240px, 1fr); gap: clamp(20px, 4vw, 64px); align-items: start; }
+.reg-workflow { border: 1px solid var(--reg-border); border-radius: 16px; background: #111116; overflow: hidden; }
+.reg-steps {
+  margin: 0; padding: 18px clamp(18px, 3vw, 38px); list-style: none; display: flex; gap: 8px; align-items: center;
+  justify-content: space-between; border-bottom: 1px solid var(--reg-border);
+}
+.reg-steps li { display: flex; align-items: center; gap: 8px; color: var(--reg-muted); font-size: .85rem; }
+.reg-steps li span {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid #50505b; color: #c8c6cc; font-size: .65rem;
+}
+.reg-steps li[aria-current] { color: var(--reg-text); font-weight: 650; }
+.reg-steps li[aria-current] span { background: var(--reg-accent); color: #16121f; border-color: var(--reg-accent); }
+.reg-steps li[data-complete='true'] span { border-color: var(--reg-accent); color: var(--reg-accent); }
+.reg-workflow form { padding: clamp(20px, 3vw, 38px); display: grid; gap: 24px; }
+.reg-workflow form > h2, .reg-pass-info h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2.3rem); letter-spacing: -.045em; line-height: 1.08; }
+.reg-page h2:focus, .reg-page h1:focus { outline-offset: 5px; }
+.reg-field, .reg-choices, .reg-team { display: grid; gap: 9px; min-width: 0; }
+.reg-field label, .reg-choices legend, .reg-team legend { font-size: .9rem; font-weight: 600; }
+.reg-field input, .reg-field select {
+  width: 100%; min-height: 48px; color-scheme: dark; font: inherit; font-size: 1rem;
+  padding: 10px 12px; color: var(--reg-text); background: #19191f; border-radius: 7px; border: 1px solid #44434d;
+}
+.reg-field select { cursor: pointer; padding-inline-end: 22px; }
+.reg-field input[aria-invalid='true'], .reg-field select[aria-invalid='true'] { border-color: #f1a4b1; }
+.reg-page :is(input, select, button, a):focus-visible { outline: 2px solid var(--reg-accent); outline-offset: 3px; }
+.reg-fields-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.reg-choices, .reg-team { border: 0; padding: 0; margin: 0; }
+.reg-choices legend, .reg-team legend { padding: 0 0 10px; }
+.reg-choice {
+  display: flex; align-items: center; gap: 12px; padding: 13px 16px;
+  border: 1px solid #404049; border-radius: 8px; cursor: pointer; transition: background .18s, border-color .18s;
+}
+.reg-choice:hover, .reg-field :is(input,select):hover { border-color: #7b7488; }
+.reg-choice:has(:checked) { border-color: var(--reg-accent); background: #211c2c; }
+.reg-choice input { margin: 0; width: 16px; height: 16px; accent-color: var(--reg-accent); }
+.reg-choice span { display: grid; gap: 3px; }
+.reg-choice strong { font-size: .91rem; }
+.reg-choice small, .reg-muted, .reg-notice { color: var(--reg-muted); line-height: 1.55; }
+.reg-muted { margin: 0; }
+.reg-team { border-top: 1px solid var(--reg-border); padding-top: 14px; gap: 14px; }
+.reg-team legend { padding-block: 0; padding-inline-end: 6px; }
+.reg-team .reg-muted { font-size: .85rem; }
+.reg-error { color: #ffc4cc; font-size: .85rem; line-height: 1.45; }
+.reg-sample, .reg-back { color: var(--reg-accent); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; background: transparent; border: 0; }
+.reg-sample { justify-self: start; margin-top: -8px; padding: 5px 0; }
+.reg-sample:hover, .reg-back:hover { text-decoration: underline; }
+.reg-actions { display: flex; align-items: center; justify-content: flex-end; gap: 16px; padding-top: 6px; }
+.reg-back { margin-right: auto; min-height: 44px; padding-inline: 2px; }
+.reg-primary {
+  border-radius: 999px; border: 0; background: var(--reg-accent); color: #17121e;
+  padding: 13px 20px; display: inline-flex; align-items: center; gap: 16px; justify-content: center;
+  text-decoration: none; font: inherit; font-size: .93rem; font-weight: 650; min-height: 46px; cursor: pointer;
+}
+.reg-primary:hover { filter: brightness(1.1); }
+.reg-review-list, .reg-pass-info dl { margin: 0; }
+.reg-review-list > div, .reg-pass-info dl > div { padding: 12px 0; border-bottom: 1px solid var(--reg-border); display: flex; gap: 16px; justify-content: space-between; }
+.reg-review-list dt, .reg-pass-info dt { color: var(--reg-muted); }
+.reg-review-list dd, .reg-pass-info dd { text-align: right; margin: 0; overflow-wrap: anywhere; }
+.reg-review-list > div { font-size: .92rem; line-height: 1.5; }
+.reg-notice { border-left: 2px solid var(--reg-accent); margin: 0; padding-inline-start: 12px; font-size: .87rem; }
+.reg-summary { border: 1px solid var(--reg-border); background: #17161c; border-radius: 15px; overflow: hidden; }
+.reg-pass-banner { position: relative; height: 110px; overflow: hidden; border-bottom: 1px solid var(--reg-border); background: linear-gradient(110deg,#352d48,#16141e); }
+.reg-pass-banner::before, .reg-pass-banner::after {
+  content: ''; position: absolute; border: 1px solid rgb(211 190 250 / .35); width: 92%; height: 150%; border-radius: 50%;
+  top: -55%; right: 10%; transform: rotate(-28deg);
+}
+.reg-pass-banner::after { width: 130%; height: 175%; top: -45%; right: -10%; }
+.reg-moon {
+  position: absolute; border-radius: 50%; width: 127px; height: 127px; right: 14%; top: 19%;
+  box-shadow: -14px 3px 0 0 #dfd7f6, -18px 3px 30px -9px #bba0da;
+  transform: rotate(18deg);
+}
+.reg-pass-info { padding: clamp(20px, 2.4vw, 32px); }
+.reg-pass-info h2 { margin: 12px 0 20px; }
+.reg-pass-info p { color: var(--reg-muted); line-height: 1.6; }
+.reg-pass-info dt { font-size: .72rem; flex: 0 0 32%; }
+.reg-pass-info dd { font-size: .85rem; line-height: 1.5; }
+.reg-ticket-stub { display: flex; gap: 8px; align-items: center; justify-content: space-between; border-top: 1px dashed #57515e; padding-top: 14px; margin-top: 24px; font-size: .56rem; letter-spacing: .1em; color: #c9c4d3; }
+.reg-ticket-stub span { color: var(--reg-accent); font-size: 1.2rem; }
+.reg-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.reg-complete { max-width: 690px; text-align: center; padding-block: clamp(65px, 10vw, 150px); }
+.reg-complete > p { margin: 15px auto; }
+.reg-complete .reg-primary { margin-top: 20px; }
+.reg-complete-moon { width: 60px; height: 60px; margin: 0 auto 26px; border-radius: 50%; display: grid; place-items: center; background: #2b2438; color: var(--reg-accent); font-size: 1.6rem; }
+@media (max-width: 760px) {
+  .reg-layout { grid-template-columns: 1fr; }
+  .reg-summary { order: 2; }
+  .reg-pass-banner { height: 72px; }
+}
+@media (max-width: 500px) {
+  .reg-fields-pair { grid-template-columns: 1fr; }
+  .reg-steps { padding: 15px 12px; gap: 3px; }
+  .reg-steps li { font-size: .74rem; gap: 5px; }
+  .reg-steps li span { width: 20px; height: 20px; }
+  .reg-workflow form { padding: 22px 16px; }
+  .reg-choice { padding: 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reg-page *, .reg-page *::before, .reg-page *::after { transition-duration: 0s; }
+}
