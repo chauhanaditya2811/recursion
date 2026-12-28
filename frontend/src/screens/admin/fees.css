@@ -1,0 +1,19 @@
+.admin-fees { max-width: 60rem; }
+.fee-tabs,.fee-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.fee-tabs { margin-bottom: 24px; }
+.fee-tabs button { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; min-height: 44px; }
+.fee-tabs button[aria-pressed=true] { background: var(--accent); color: var(--ink); }
+.fee-editor,.fee-events { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: clamp(16px,4vw,36px); }
+.fee-editor h2 { margin: 0; }
+.fee-editor > p,.fee-row label span,.fee-events li span { color: var(--muted); }
+.fee-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(98px,140px); gap: 12px; align-items: center; padding: 14px 0; border-top: 1px solid var(--line); }
+.fee-row label span { display: block; font-size: .85rem; margin-top: 4px; }
+.fee-input { position: relative; }
+.fee-input span { position: absolute; inset-inline-start: 12px; top: 12px; color: var(--muted); }
+.fee-input input { width: 100%; min-height: 44px; padding: 8px 8px 8px 30px; color: var(--text); background: var(--ink); border: 1px solid var(--line); border-radius: 7px; }
+.fee-input input[aria-invalid=true] { border-color: #ffc4cc; }
+.fee-actions button { min-width: 125px; }
+.fee-events { margin-top: 20px; }
+.fee-events summary { cursor: pointer; }
+.fee-events ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr)); gap: 10px 24px; }
+.fee-events li span { display: block; font-size: .8rem; }
