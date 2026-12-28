@@ -1,0 +1,31 @@
+{
+  "name": "@recursion/backend",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./domain/*": "./domain/*.ts",
+    "./payment-controller": "./src/controllers/payment.controller.ts",
+    "./razorpay-config": "./src/config/razorpay.ts",
+    "./fees-controller": "./src/controllers/fees.controller.ts",
+    "./fees-service": "./src/services/fees.service.ts",
+    "./pass-service": "./src/services/pass.service.ts",
+    "./application-service": "./src/services/application.service.ts",
+    "./application-controller": "./src/controllers/application.controller.ts",
+    "./admin-auth": "./src/services/admin-auth.ts",
+    "./same-origin": "./src/services/same-origin.ts"
+  },
+  "scripts": {
+    "dev": "next dev ../frontend --hostname 127.0.0.1",
+    "migrate": "node scripts/migrate.mjs",
+    "backfill:passes": "node scripts/backfill-passes.mjs",
+    "smoke:review": "node scripts/smoke-review.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.23.1"
+  }
+}

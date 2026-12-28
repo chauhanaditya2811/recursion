@@ -2,26 +2,18 @@
   "name": "recursion-lunova",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "prebuild": "node scripts/prepare-build.mjs",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@fontsource/barlow-condensed": "^5",
-    "@fontsource/dm-sans": "^5",
-    "@fontsource/space-mono": "^5",
-    "lucide-react": "^0.577.0",
-    "next": "^16.0.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@types/node": "^24",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "typescript": "^5.9"
+    "dev": "npm run dev -w @recursion/frontend --",
+    "build": "npm run build -w @recursion/frontend --",
+    "start": "npm run start -w @recursion/frontend --",
+    "typecheck": "npm run typecheck -w @recursion/frontend",
+    "db:migrate": "npm run migrate -w @recursion/backend",
+    "passes:backfill": "npm run backfill:passes -w @recursion/backend",
+    "smoke:review": "npm run smoke:review -w @recursion/backend",
+    "test:backend": "npm run test -w @recursion/backend"
   }
 }
